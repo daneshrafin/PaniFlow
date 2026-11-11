@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aqualink@3.15.1 audit:routes
+> node scripts/audit-routes.mjs
+
+Route audit passed: 23 page routes, 56 literal internal links checked.

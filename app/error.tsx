@@ -1,0 +1,3 @@
+'use client';
+import {usePreferences,t} from '@/lib/preferences';
+export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){const {lang}=usePreferences();return <section className="surface not-found"><img src="/images/empty-results.svg" width="120" height="120" alt=""/><h1>{t(lang,'A pause in the flow.','প্রবাহে একটু বিরতি।')}</h1><p>{t(lang,'This page could not finish loading. Try again. Your saved browser records have not been reset.','পৃষ্ঠাটি লোড হয়নি। আবার চেষ্টা করুন। ব্রাউজারের সংরক্ষিত তথ্য মুছে যায়নি।')}</p><button className="btn btn-primary" onClick={reset}>{t(lang,'Try again','আবার চেষ্টা করুন')}</button></section>}

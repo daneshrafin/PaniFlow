@@ -1,0 +1,30 @@
+┌─────────┬─────────┬──────────┬─────────┬────────────────────────────┬──────┐
+│ (index) │ theme   │ token    │ ratio   │ use                        │ pass │
+├─────────┼─────────┼──────────┼─────────┼────────────────────────────┼──────┤
+│ 0       │ 'light' │ 'tide-1' │ '1.16'  │ 'Tint / illustration only' │ true │
+│ 1       │ 'light' │ 'tide-2' │ '1.67'  │ 'Tint / illustration only' │ true │
+│ 2       │ 'light' │ 'tide-3' │ '2.70'  │ 'Tint / illustration only' │ true │
+│ 3       │ 'light' │ 'tide-4' │ '5.66'  │ 'Data mark'                │ true │
+│ 4       │ 'light' │ 'tide-5' │ '9.93'  │ 'Data mark'                │ true │
+│ 5       │ 'dark'  │ 'tide-1' │ '3.13'  │ 'Tint / illustration only' │ true │
+│ 6       │ 'dark'  │ 'tide-2' │ '5.67'  │ 'Tint / illustration only' │ true │
+│ 7       │ 'dark'  │ 'tide-3' │ '7.52'  │ 'Tint / illustration only' │ true │
+│ 8       │ 'dark'  │ 'tide-4' │ '10.09' │ 'Data mark'                │ true │
+│ 9       │ 'dark'  │ 'tide-5' │ '13.02' │ 'Data mark'                │ true │
+└─────────┴─────────┴──────────┴─────────┴────────────────────────────┴──────┘
+Light tide steps 1–3 are not used alone as data marks. Steps 4–5 carry chart data; unmet segments have hatching and an outline.
+┌─────────┬────────────────┬─────────┬──────┐
+│ (index) │ pair           │ ratio   │ pass │
+├─────────┼────────────────┼─────────┼──────┤
+│ 0       │ 'Light body'   │ '14.58' │ true │
+│ 1       │ 'Light muted'  │ '6.18'  │ true │
+│ 2       │ 'Light button' │ '6.22'  │ true │
+│ 3       │ 'Light link'   │ '5.66'  │ true │
+│ 4       │ 'Dark body'    │ '14.72' │ true │
+│ 5       │ 'Dark muted'   │ '9.49'  │ true │
+│ 6       │ 'Dark button'  │ '8.23'  │ true │
+│ 7       │ 'Dark link'    │ '7.48'  │ true │
+│ 8       │ 'Stage text'   │ '16.18' │ true │
+│ 9       │ 'Stage muted'  │ '10.44' │ true │
+└─────────┴────────────────┴─────────┴──────┘
+Contrast audit: PASS

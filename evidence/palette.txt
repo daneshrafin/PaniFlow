@@ -1,0 +1,1 @@
+Palette audit: 59 UI files; 0 unapproved colors. Vendor Leaflet styles are excluded.

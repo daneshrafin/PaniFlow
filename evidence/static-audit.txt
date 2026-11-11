@@ -1,0 +1,6 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> aqualink@3.15.1 audit:static
+> node scripts/audit-static.mjs
+
+Static audit passed: 48 TS/TSX files; required privacy migrations present.

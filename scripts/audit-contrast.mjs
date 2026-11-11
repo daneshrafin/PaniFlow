@@ -1,0 +1,8 @@
+import assert from 'node:assert/strict';
+const luminance=hex=>{const values=hex.replace('#','').match(/../g).map(n=>parseInt(n,16)/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);return values[0]*.2126+values[1]*.7152+values[2]*.0722};
+const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+assert.equal(contrast('#FFFFFF','#000000'),21);
+let failures=0;const rows=[];
+for(const [theme,surface,tide] of [['light','#F7F4EC',['#D6E6F2','#9CC4E2','#5C9CCC','#1B64A0','#0F3F66']],['dark','#121F25',['#3A6F98','#5C9CCC','#7FB3DC','#A9CDE9','#D2E5F4']]]){for(const [i,hex] of tide.entries()){const ratio=contrast(hex,surface),mark=i>=3;rows.push({theme,token:'tide-'+(i+1),ratio:ratio.toFixed(2),use:mark?'Data mark':'Tint / illustration only',pass:!mark||ratio>=3});if(mark&&ratio<3)failures++}}
+console.table(rows);console.log('Light tide steps 1–3 are not used alone as data marks. Steps 4–5 carry chart data; unmet segments have hatching and an outline.');
+const pairs=[['Light body','#0C2430','#F7F4EC'],['Light muted','#4B5E66','#F7F4EC'],['Light button','#FFFFFF','#1B64A0'],['Light link','#1B64A0','#F7F4EC'],['Dark body','#EAF1F3','#121F25'],['Dark muted','#B7C5CA','#121F25'],['Dark button','#0B1519','#6DB4E8'],['Dark link','#6DB4E8','#121F25'],['Stage text','#EAF1F3','#0B1519'],['Stage muted','#B7C5CA','#0B1519']].map(([pair,a,b])=>{const ratio=contrast(a,b);if(ratio<4.5)failures++;return {pair,ratio:ratio.toFixed(2),pass:ratio>=4.5}});console.table(pairs);console.log('Contrast audit: '+(failures?'FAIL':'PASS'));if(failures)process.exitCode=1;

@@ -1,0 +1,1172 @@
+/* =====================================================
+   Pani Flow Water Motion Language (CSS Keyframes & Styles)
+   Transform/opacity only, zero layout shift, smooth performance
+   ===================================================== */
+
+/* 1. River Channel Flow Lines */
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -120px;
+  }
+}
+
+.water-flow-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.flow-channel-1 {
+  animation: flow-dash 14s linear infinite;
+}
+.flow-channel-2 {
+  animation: flow-dash 10s linear infinite;
+}
+.flow-channel-3 {
+  animation: flow-dash 16s linear infinite;
+}
+
+/* 2. Wave Divider Loop */
+@keyframes wave-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.water-wave-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  color: var(--line);
+  margin: 32px 0;
+}
+.water-wave-divider.flipped {
+  transform: rotate(180deg);
+}
+.wave-loop-track {
+  display: flex;
+  width: 200%;
+  animation: wave-slide 20s linear infinite;
+}
+.wave-svg {
+  width: 50%;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* 3. Concentric Ripple Expanding Rings */
+@keyframes ripple-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.water-ripple-dot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+.ripple-center {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  z-index: 2;
+}
+.ripple-wave {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  animation: ripple-pulse 2.6s ease-out infinite;
+  pointer-events: none;
+}
+.ripple-wave.wave-2 {
+  animation-delay: 1.3s;
+}
+
+/* 4. Water Header Band */
+@keyframes bubble-float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+.water-header-band {
+  position: relative;
+  width: 100%;
+  padding: 24px 0 32px;
+  margin-bottom: 24px;
+}
+.water-header-backdrop {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--surface-2);
+  border-radius: 12px;
+  border-bottom: 1px solid var(--line);
+}
+.water-bubble {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--line);
+  animation: bubble-float 6s ease-in-out infinite;
+}
+.water-bubble.b1 {
+  width: 32px;
+  height: 32px;
+  top: 15%;
+  right: 18%;
+  animation-delay: 0s;
+}
+.water-bubble.b2 {
+  width: 22px;
+  height: 22px;
+  bottom: 25%;
+  right: 28%;
+  animation-delay: 2s;
+}
+.water-bubble.b3 {
+  width: 18px;
+  height: 18px;
+  top: 35%;
+  right: 10%;
+  animation-delay: 3.5s;
+}
+.water-header-wave {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+}
+.water-header-wave svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.water-header-content {
+  position: relative;
+  z-index: 1;
+  padding: 0 16px;
+}
+
+/* 5. Tank Fill & Level Animation */
+@keyframes tank-level-rise {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+@keyframes water-shimmer {
+  0%, 100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+.water-tank-gauge {
+  width: 100%;
+  height: 100%;
+  background: var(--line-soft);
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+.water-tank-surface {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--accent);
+  transform-origin: bottom;
+  animation: tank-level-rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.water-tank-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: #FFFFFF;
+  animation: water-shimmer 2.4s ease-in-out infinite;
+}
+
+/* 6. Water Drop Loader */
+@keyframes drop-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+.water-drop-loader {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px;
+}
+.water-droplet-anim {
+  animation: drop-pulse 1.8s ease-in-out infinite;
+  transform-origin: 24px 24px;
+}
+.loader-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted);
+}
+
+/* 7. Handpump Drip Animation */
+@keyframes drip-fall {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(4px) scale(1);
+  }
+  75% {
+    opacity: 0.9;
+    transform: translateY(18px) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(26px) scale(0.4);
+  }
+}
+
+.water-handpump-drip {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 28px;
+}
+.drip-drop {
+  position: absolute;
+  top: 0;
+  left: 4px;
+  width: 6px;
+  height: 9px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: var(--accent);
+  animation: drip-fall 2.8s cubic-bezier(0.4, 0, 0.8, 1) infinite;
+}
+
+/* 8. Flow Step Connector (Workflow step connector) */
+.flow-step-connector {
+  position: absolute;
+  top: 24px;
+  right: -24px;
+  width: 48px;
+  height: 8px;
+  z-index: 2;
+}
+.flow-connector-line {
+  animation: flow-dash 7s linear infinite;
+}
+
+/* 9. Map Status Pins: Pending Marker Pulsing Ring */
+@keyframes marker-pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.6);
+  }
+  70% {
+    box-shadow: 0 0 0 9px rgba(217, 119, 6, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 119, 6, 0);
+  }
+}
+
+.map-status-pin {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* box-shadow removed */
+  transition: transform 0.15s ease;
+  position: relative;
+  cursor: pointer;
+}
+.map-status-pin:hover {
+  transform: scale(1.15);
+  z-index: 999;
+}
+
+.map-status-pin.status-pending {
+  background: #B07A4F;
+}
+.map-status-pin.status-verified {
+  background: #1B64A0;
+}
+.map-status-pin.status-assigned {
+  background: #0F3F66;
+}
+.map-status-pin.status-resolved {
+  background: #5C9CCC;
+}
+.map-status-pin.status-rejected {
+  background: var(--muted);
+}
+
+:root[data-theme='dark'] .map-status-pin.status-pending {
+  background: #B07A4F;
+}
+:root[data-theme='dark'] .map-status-pin.status-verified {
+  background: #6DB4E8;
+}
+:root[data-theme='dark'] .map-status-pin.status-assigned {
+  background: #3A6F98;
+}
+:root[data-theme='dark'] .map-status-pin.status-resolved {
+  background: #8FC7F0;
+}
+.map-status-pin.is-pending {
+  animation: marker-pulse-ring 2.4s ease-out infinite;
+}
+.map-status-pin.is-rejected .strike-line {
+  position: absolute;
+  width: 24px;
+  height: 2px;
+  background: #FFFFFF;
+  transform: rotate(45deg);
+  border-radius: 1px;
+}
+
+/* Map Grid Cluster Pin */
+.map-cluster-pin {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: 2.5px solid #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  /* box-shadow removed */
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.map-cluster-pin:hover {
+  transform: scale(1.12);
+}
+
+/* Map Legend Shimmer */
+@keyframes legend-shimmer {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+.legend-dot.pending {
+  animation: legend-shimmer 3s ease-in-out infinite;
+}
+
+/* Map Legend Box (Collapsible bottom-left) */
+.map-legend-box {
+  position: absolute;
+  bottom: 24px;
+  left: 24px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 16px;
+  /* box-shadow removed */
+  z-index: 500;
+  font-size: 12px;
+  min-width: 210px;
+  max-width: 280px;
+}
+.legend-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.legend-header b {
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.legend-toggle-btn {
+  display: none;
+  font-size: 11px;
+  color: var(--accent);
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  padding: 2px 4px;
+}
+.legend-group {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+.legend-group:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.legend-subhead {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 0;
+  font-size: 12px;
+}
+.legend-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 600;
+}
+.legend-type-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.legend-type-icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Highlighted row in map list */
+.report-row.highlighted-row {
+  background: var(--accent-soft) !important;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  transition: background-color 0.3s ease;
+}
+
+/* 10. Emergency 999 Pulsing Ring (Calm, not alarming) */
+@keyframes emergency-calm-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(29, 95, 149, 0.45);
+  }
+  60% {
+    box-shadow: 0 0 0 12px rgba(29, 95, 149, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(29, 95, 149, 0);
+  }
+}
+
+.emergency-call a {
+  animation: emergency-calm-pulse 3s ease-out infinite;
+}
+
+/* 11. Page Fade-In */
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.main-wrap {
+  animation: page-fade 0.15s ease-out;
+}
+
+/* 12. Visibility & Reduced-Motion Rules */
+[data-visibility='hidden'] *,
+[data-visibility='hidden'] *::before,
+[data-visibility='hidden'] *::after {
+  animation-play-state: paused !important;
+}
+
+[data-motion='reduce'] *,
+[data-motion='reduce'] *::before,
+[data-motion='reduce'] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .map-legend-box {
+    left: 12px;
+    bottom: 12px;
+    padding: 8px 12px;
+    min-width: auto;
+    max-width: calc(100vw - 24px);
+    z-index: 350;
+  }
+  .legend-toggle-btn {
+    display: inline-block;
+  }
+  .map-legend-box:not(.mobile-expanded) {
+    cursor: pointer;
+    border-radius: 20px;
+    padding: 6px 12px;
+  }
+  .map-legend-box:not(.mobile-expanded) .legend-header {
+    margin-bottom: 0;
+    gap: 8px;
+  }
+  .map-legend-box:not(.mobile-expanded) .legend-body {
+    display: none;
+  }
+}
+
+.page-water-header {
+  margin-bottom: 24px;
+  padding: 0;
+}
+.page-water-footer-wave {
+  margin: 40px auto 0;
+  max-width: 1440px;
+}
+
+
+/* =====================================================
+   Flood Impact Band (2026 Bangladesh Floods)
+   ===================================================== */
+.flood-impact-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--stage);
+  border: 1px solid var(--stage-line);
+  color: var(--stage-ink);
+  padding: 32px 32px 24px;
+  margin: 32px 0;
+}
+
+.flood-wave-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.flood-wave-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.flood-wave-path {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  transition: stroke-dashoffset 2.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.flood-impact-band.is-animated .flood-wave-path {
+  stroke-dashoffset: 0;
+}
+
+.flood-hero-card {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 28px;
+  background: var(--stage-2);
+  border: 1px solid var(--stage-line);
+  border-radius: 12px;
+  margin-bottom: 14px;
+}
+
+.flood-assistance-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background: var(--stage-2);
+  border: 1px solid var(--stage-line);
+  border-radius: 10px;
+  margin-bottom: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.flood-assistance-strip:hover {
+  border-color: var(--stage-accent);
+}
+
+.flood-strip-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.flood-strip-icon {
+  color: var(--stage-accent);
+  display: flex;
+  align-items: center;
+}
+
+.flood-strip-number {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 400;
+  color: var(--stage-accent);
+  line-height: 1.1;
+}
+
+.flood-strip-label {
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--stage-ink);
+}
+
+.flood-strip-source {
+  font-size: 11.5px;
+  color: var(--stage-muted);
+  white-space: nowrap;
+}
+
+.flood-hero-icon-wrap {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--stage);
+  border: 1px solid var(--stage-accent);
+  color: var(--stage-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flood-hero-body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.flood-hero-number {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(48px, 5.5vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--stage-accent);
+  white-space: nowrap;
+}
+
+.flood-hero-label {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--stage-ink);
+  margin-top: 4px;
+}
+
+.flood-hero-context {
+  color: var(--stage-muted);
+  font-weight: 400;
+}
+
+.flood-subfacts-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.flood-subfact-card {
+  background: var(--stage-2);
+  border: 1px solid var(--stage-line);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 110px;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.flood-subfact-card:hover {
+  border-color: var(--stage-accent);
+}
+
+.flood-subfact-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.flood-subfact-icon {
+  color: var(--stage-accent);
+  display: flex;
+  align-items: center;
+}
+
+.flood-subfact-number {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(24px, 2.6vw, 36px);
+  font-weight: 400;
+  color: var(--stage-accent);
+  line-height: 1.1;
+}
+
+.flood-subfact-label {
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--stage-muted);
+  margin: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.flood-source-line {
+  position: relative;
+  z-index: 1;
+  font-size: 11.5px;
+  color: var(--stage-muted);
+  text-align: right;
+  padding-top: 4px;
+}
+
+.flood-source-line a {
+  color: var(--stage-muted);
+  text-decoration: underline;
+  transition: color 0.15s ease;
+}
+
+.flood-source-line a:hover {
+  color: var(--stage-accent);
+}
+
+@media (max-width: 900px) {
+  .flood-subfacts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .flood-impact-band {
+    padding: 20px 16px;
+  }
+  .flood-hero-card {
+    padding: 16px;
+    gap: 16px;
+  }
+  .flood-hero-number {
+    font-size: clamp(34px, 8vw, 48px);
+    white-space: nowrap;
+  }
+  .flood-hero-label {
+    font-size: 14px;
+  }
+  .flood-assistance-strip {
+    padding: 12px 14px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .flood-strip-left {
+    gap: 8px 10px;
+  }
+  .flood-strip-number {
+    font-size: clamp(22px, 5.5vw, 28px);
+  }
+  .flood-strip-label {
+    font-size: 13.5px;
+  }
+  .flood-strip-source {
+    white-space: normal;
+    font-size: 11px;
+    line-height: 1.35;
+  }
+  .flood-subfacts-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .flood-subfact-card {
+    padding: 14px 16px;
+    min-height: auto;
+  }
+  .flood-source-line {
+    text-align: left;
+  }
+}
+
+/* =====================================================
+   Crisis Map On-Map Status Panel (Bottom-Left & Mobile Sheet)
+   ===================================================== */
+@keyframes map-panel-slide-in {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.map-status-overlay {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 500;
+  animation: map-panel-slide-in 0.25s ease-out;
+}
+
+.map-status-collapsed-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--stage);
+  color: var(--stage-ink);
+  border: 1px solid var(--stage-line);
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.map-status-collapsed-btn:hover {
+  border-color: var(--stage-accent);
+  background: var(--stage-2);
+}
+
+.map-status-panel {
+  width: 290px;
+  background: var(--stage);
+  color: var(--stage-ink);
+  border: 1px solid var(--stage-line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.map-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--stage-line);
+}
+
+.map-status-title-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.map-status-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--stage-ink);
+}
+
+.map-status-count {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--stage-accent);
+}
+
+.map-status-collapse-btn {
+  background: transparent;
+  border: 0;
+  color: var(--stage-muted);
+  cursor: pointer;
+  padding: 2px 6px;
+  font-size: 14px;
+  line-height: 1;
+  border-radius: 4px;
+}
+
+.map-status-collapse-btn:hover {
+  color: var(--stage-ink);
+  background: var(--stage-2);
+}
+
+.map-status-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.map-status-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.map-status-row:hover {
+  background: var(--stage-2);
+}
+
+.map-status-row.active {
+  background: var(--stage-2);
+  border-color: var(--stage-accent);
+}
+
+.map-status-row-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  width: 100%;
+}
+
+.map-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.map-status-dot.pending {
+  background: #B07A4F;
+}
+
+.map-status-dot.verified {
+  background: #1B64A0;
+}
+
+.map-status-dot.assigned {
+  background: #0F3F66;
+}
+
+.map-status-dot.resolved {
+  background: #5C9CCC;
+}
+
+:root[data-theme='dark'] .map-status-dot.pending {
+  background: #B07A4F;
+}
+
+:root[data-theme='dark'] .map-status-dot.verified {
+  background: #6DB4E8;
+}
+
+:root[data-theme='dark'] .map-status-dot.assigned {
+  background: #3A6F98;
+}
+
+:root[data-theme='dark'] .map-status-dot.resolved {
+  background: #8FC7F0;
+}
+
+.map-status-name {
+  color: var(--stage-ink);
+  font-weight: 500;
+}
+
+.map-status-num {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--stage-muted);
+  font-weight: 600;
+}
+
+.map-status-bar-track {
+  width: 100%;
+  height: 3.5px;
+  background: var(--stage-line);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.map-status-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.map-status-bar-fill.pending {
+  background: #B07A4F;
+}
+
+.map-status-bar-fill.verified {
+  background: #1B64A0;
+}
+
+.map-status-bar-fill.assigned {
+  background: #0F3F66;
+}
+
+.map-status-bar-fill.resolved {
+  background: #5C9CCC;
+}
+
+:root[data-theme='dark'] .map-status-bar-fill.pending {
+  background: #B07A4F;
+}
+
+:root[data-theme='dark'] .map-status-bar-fill.verified {
+  background: #6DB4E8;
+}
+
+:root[data-theme='dark'] .map-status-bar-fill.assigned {
+  background: #3A6F98;
+}
+
+:root[data-theme='dark'] .map-status-bar-fill.resolved {
+  background: #8FC7F0;
+}
+
+.map-type-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--stage-line);
+}
+
+.map-type-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--stage-2);
+  color: var(--stage-ink);
+  border: 1px solid var(--stage-line);
+  border-radius: 100px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.map-type-chip:hover {
+  border-color: var(--stage-accent);
+}
+
+.map-type-chip.active {
+  background: var(--accent);
+  color: var(--text-on-accent);
+  border-color: var(--accent);
+}
+
+.map-status-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 6px;
+  border-top: 1px solid var(--stage-line);
+  font-size: 10px;
+  color: var(--stage-muted);
+}
+
+.map-cap-line {
+  font-family: var(--font-mono);
+  color: var(--stage-accent);
+}
+
+.map-synthetic-label {
+  color: var(--stage-muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 700px) {
+  .map-status-overlay {
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    max-height: 45%;
+    z-index: 850;
+    animation: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+  .map-status-collapsed-btn {
+    margin: 0 12px 12px;
+    align-self: flex-start;
+  }
+  .map-status-panel {
+    width: 100%;
+    border-radius: 14px 14px 0 0;
+    max-height: 45%;
+    overflow-y: auto;
+    padding: 12px 16px 14px;
+  }
+}
+
+.hasAnimated,
+.isActive,
+.row {
+  display: revert;
+}

@@ -1,0 +1,55 @@
+{
+  "results": [],
+  "flows": [
+    {
+      "check": "planner defaults",
+      "values": [
+        "3,287",
+        "4,287",
+        "3,337",
+        "8,203"
+      ],
+      "text": "Joint planning leaves 1,000 fewer unmet person-days than repair alone."
+    },
+    {
+      "check": "dispatch",
+      "rows": 7
+    },
+    {
+      "check": "zero budget",
+      "text": "PLANNING EXERCISE OUTPUT\nYour recovery scenario\nExport JSON\n\nJoint planning leaves 0 fewer unmet person-days than repair alone.\n\nUNMET WATER PERSON-DAYS\nLower is better\nJoint\n8,203\nRepair only\n8,203\nDelivery only\n8,203\nNo action\n8,203\nServed\nUnmet\nDemand 10,570\n\nCheapest-first repair baseline: 8,203 · unmet person-days\n\nProposed spending\n৳0\nRemaining\n৳0"
+    },
+    {
+      "check": "category deep link",
+      "selected": "✓Sanitation / hygiene problemLatrine, handwashing or hygiene needs"
+    },
+    {
+      "check": "report submission",
+      "track": "/track?id=AQ-0757233",
+      "text": "Report received!\n\nYour prototype report AQ-0757233 is waiting for verification. Saved in this browser; this is not a real NGO dispatch.\n\nSave this tracking reference. No SMS is sent in prototype mode.\n\nCopy report ID\nTrack report status\nSubmit another"
+    },
+    {
+      "check": "tracking persistence",
+      "found": true
+    },
+    {
+      "check": "reduced motion and Bengali",
+      "motion": "reduce",
+      "meters": [
+        "৩,২৮৭",
+        "৪,২৮৭",
+        "৩,৩৩৭",
+        "৮,২০৩"
+      ],
+      "animations": [
+        "none",
+        "none",
+        "none"
+      ]
+    },
+    {
+      "check": "FOTA dialog",
+      "open": true
+    }
+  ]
+}
